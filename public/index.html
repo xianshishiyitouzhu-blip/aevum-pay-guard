@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AevumPay Guard — Stablecoin CoP, Milestone Escrow & AI Treasury Guardrails on QDay Aevum</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-badge">🛡️</div>
+      <div>
+        <h1>
+          <span>AevumPay Guard</span>
+          <span class="pill">Chain 44005 · 0xabe5</span>
+          <span class="pill pill-emerald">tUSD8 · 6 Decimals</span>
+        </h1>
+        <div style="font-size:11.5px; color:var(--muted);">
+          Post-Quantum-Ready Confirmation-of-Payee (CoP), Milestone Invoice Escrow &amp; AI Spend Guardrails on QDay Aevum Testnet
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+      <button class="btn btn-cyan" onclick="runLiveEvmSimulation()">
+        ⚡ Probe Live Aevum EVM Node
+      </button>
+      <button class="btn" onclick="addAevumToWallet()">
+        🦊 Add Aevum Network (EIP-3085)
+      </button>
+      <button class="btn btn-primary" onclick="deployViaWallet()" id="walletBtn">
+        🚀 Deploy AevumPayGuard via Wallet
+      </button>
+    </div>
+  </header>
+
+  <!-- Live On-Chain Telemetry Strip -->
+  <section class="telemetry-strip">
+    <div class="stat-card">
+      <div class="stat-label">Live QDay Aevum Testnet Block</div>
+      <div class="stat-val" id="statBlock">Connecting RPC...</div>
+      <div class="stat-sub" id="statRpc">https://rpc-test.qday.info</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Official tUSD8 On-Chain Supply</div>
+      <div class="stat-val" id="statSupply">--</div>
+      <div class="stat-sub">0x456569838f1d43009A91ebA4263147Afd7233483</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">AI Treasury Agent Daily Cap</div>
+      <div class="stat-val" id="statAgentCap">0.00 / 3000.00 tUSD8</div>
+      <div class="stat-sub" id="statAgentPerTx">Max 1500.00 tUSD8 per invoice</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Compiled Solidity Artifact (Paris EVM)</div>
+      <div class="stat-val" style="color:#a5b4fc;">solc 0.8.28 · Verified</div>
+      <div class="stat-sub" id="statSha">Hybrid ECDSA + FIPS-204 ML-DSA-65 Hook</div>
+    </div>
+  </section>
+
+  <!-- Main Interactive Workbench -->
+  <main class="main-grid">
+    <!-- Left Column: CoP Shield & Payee Directory -->
+    <div>
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">🔍 1. Confirmation-of-Payee (CoP) &amp; Address-Poisoning Shield</div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm btn-emerald" onclick="presetLegitCheck()">Demo: Verified Supplier</button>
+            <button class="btn btn-sm btn-danger" onclick="presetPoisonAttack()">Demo: Poisoning Attack!</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="field">
+            <label>Candidate Recipient Address (0x...)</label>
+            <input type="text" id="copAddrInput" class="mono-input" value="0x8A4F91009912bc77004182e110aF9921c8009C21" />
+          </div>
+          <div class="field">
+            <label>Expected Supplier Legal Entity Name</label>
+            <input type="text" id="copNameInput" value="OptiWave Photonics Ltd" />
+          </div>
+          <button class="btn btn-primary" onclick="runCopCheck()">Verify Payee &amp; Scan Vanity Poisoning</button>
+
+          <div id="copResultBox" class="alert-box" style="display:none;"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">🏢 Verified Merchant CoP Directory (Phase-2 PQ Ready)</div>
+        </div>
+        <div class="panel-body">
+          <div id="payeeListContainer"></div>
+
+          <details style="margin-top:10px;">
+            <summary style="cursor:pointer; font-size:12px; font-weight:600; color:var(--cyan);">+ Register New Merchant Identity on AevumPayGuard</summary>
+            <div style="margin-top:10px;">
+              <div class="field-row">
+                <div>
+                  <label style="font-size:11px; color:var(--muted);">Merchant Wallet (0x...)</label>
+                  <input type="text" id="regAddr" class="mono-input" placeholder="0x..." value="0x55E190A2c4410B77e1209C310088B412a991D208" />
+                </div>
+                <div>
+                  <label style="font-size:11px; color:var(--muted);">Public Handle</label>
+                  <input type="text" id="regHandle" placeholder="@quantum-freight" value="@quantum-freight" />
+                </div>
+              </div>
+              <div class="field">
+                <label style="font-size:11px; color:var(--muted);">Registered Legal Entity Name</label>
+                <input type="text" id="regLegal" value="Quantum Freight Logistics GmbH" />
+              </div>
+              <button class="btn btn-emerald btn-sm" onclick="registerNewPayee()">Register CoP + 1952B ML-DSA-65 Commitment</button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: End-to-End tUSD8 Invoice, Escrow & Calldata Inspector -->
+    <div>
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">💳 2. End-to-End tUSD8 Invoice &amp; Milestone Escrow Flow</div>
+          <span class="pill">Atomic CoP Enforcement</span>
+        </div>
+        <div class="panel-body">
+          <div style="background:#090d18; border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:14px;">
+            <div style="font-size:12px; font-weight:700; margin-bottom:8px; color:var(--cyan);">Issue New tUSD8 Commercial Invoice</div>
+            <div class="field-row">
+              <div>
+                <label style="font-size:11px; color:var(--muted);">Issuer Merchant</label>
+                <select id="invIssuerSelect"></select>
+              </div>
+              <div>
+                <label style="font-size:11px; color:var(--muted);">Amount (tUSD8 · 6 Decimals)</label>
+                <input type="text" id="invAmountInput" class="mono-input" value="640.00" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div>
+                <label style="font-size:11px; color:var(--muted);">Settlement Mode</label>
+                <select id="invEscrowSelect">
+                  <option value="true" selected>Milestone Escrow (Release on Delivery)</option>
+                  <option value="false">Direct Instant Settlement</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:11px; color:var(--muted);">Purchase Order / Memo</label>
+                <input type="text" id="invMemoInput" value="PO-2026-910: Post-Quantum HSM Audit Batch" />
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="createNewInvoice()">+ Create tUSD8 Invoice</button>
+          </div>
+
+          <div id="invoicesContainer"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">📡 3. Live Aevum EVM Output &amp; ABI Calldata Builder</div>
+          <button class="btn btn-sm" onclick="copyCalldata()">Copy Hex Payload</button>
+        </div>
+        <div class="panel-body">
+          <pre class="code-box" id="calldataBox">// Click "Probe Live Aevum EVM Node" or execute any invoice action above to inspect real Chain 44005 ABI calldata...</pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

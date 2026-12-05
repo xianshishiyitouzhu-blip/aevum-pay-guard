@@ -1,0 +1,16 @@
+{
+  "name": "aevum-pay-guard",
+  "version": "1.0.0",
+  "description": "Post-Quantum-Ready Confirmation-of-Payee (CoP), Milestone Invoice Escrow & MCP AI Payment Assistant for tUSD8 on QDay Aevum Testnet (Chain 44005)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "mcp": "node src/mcp_server.mjs",
+    "test": "node test/verify_aevum_pay_guard.mjs",
+    "deploy:help": "node scripts/deploy_aevum.mjs"
+  }
+}
